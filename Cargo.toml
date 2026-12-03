@@ -18,7 +18,7 @@ imagesize        = { version = "0.15", default-features = false, features = ["pn
 infer            = "0.22"
 libavif          = { version = "0.15", default-features = false, features = ["codec-aom"] }
 libavif-sys      = { version = "0.18", default-features = false, features = ["codec-aom"] }
-napi             = { version = "3.1", default-features = false, features = ["napi5", "web_stream", "serde-json"] }
+napi             = { version = "3.16.2", default-features = false, features = ["napi5", "web_stream", "serde-json"] }
 napi-derive      = { version = "3.1", default-features = false }
 num_cpus         = "1"
 precomputed-hash = "0.1"
