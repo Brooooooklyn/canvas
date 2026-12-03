@@ -36,13 +36,13 @@ link-cplusplus  = { version = "1", features = ["nothing"] }
 skia-fontations = { path = "crates/skia-fontations" }
 
 [target.'cfg(not(target_os = "linux"))'.dependencies]
-mimalloc-safe = { version = "0.1", features = ["skip_collect_on_exit"] }
+mimalloc-safe = { version = "0.2", features = ["skip_collect_on_exit"] }
 
 [target.'cfg(all(target_os = "linux", not(target_arch = "aarch64")))'.dependencies]
-mimalloc-safe = { version = "0.1", features = ["local_dynamic_tls", "skip_collect_on_exit"] }
+mimalloc-safe = { version = "0.2", features = ["local_dynamic_tls", "skip_collect_on_exit"] }
 
 [target.'cfg(all(target_os = "linux", target_arch = "aarch64"))'.dependencies]
-mimalloc-safe = { version = "0.1", features = ["local_dynamic_tls", "no_opt_arch", "skip_collect_on_exit"] }
+mimalloc-safe = { version = "0.2", features = ["local_dynamic_tls", "no_opt_arch", "skip_collect_on_exit"] }
 
 [build-dependencies]
 cc         = "1"
