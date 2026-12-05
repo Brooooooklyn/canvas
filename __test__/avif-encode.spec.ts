@@ -1,6 +1,6 @@
 import test from 'ava'
 
-import { createCanvas, loadImage } from '../index'
+import { ChromaSubsampling, createCanvas, loadImage } from '../index'
 
 // Chrome has no AVIF encoder: these follow our own AvifConfig doc.
 
@@ -131,6 +131,14 @@ test('avif quality 100 keeps the alpha lossless', async (t) => {
 test('avif below quality 100 or with chroma subsampling stays BT.601', (t) => {
   const { canvas } = randomCanvas(false)
   t.deepEqual(colr(canvas.toBuffer('image/avif', 99)), [1, 13, 6, 1], '99')
-  t.deepEqual(colr(canvas.toBuffer('image/avif', { quality: 100, chromaSubsampling: 2 })), [1, 13, 6, 1], '4:2:0')
-  t.deepEqual(colr(canvas.toBuffer('image/avif', { quality: 100, chromaSubsampling: 1 })), [1, 13, 6, 1], '4:2:2')
+  t.deepEqual(
+    colr(canvas.toBuffer('image/avif', { quality: 100, chromaSubsampling: ChromaSubsampling.Yuv420 })),
+    [1, 13, 6, 1],
+    '4:2:0',
+  )
+  t.deepEqual(
+    colr(canvas.toBuffer('image/avif', { quality: 100, chromaSubsampling: ChromaSubsampling.Yuv422 })),
+    [1, 13, 6, 1],
+    '4:2:2',
+  )
 })
