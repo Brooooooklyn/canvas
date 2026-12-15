@@ -133,8 +133,6 @@ sk_sp<SkFontMgr> MakeInstalledFontManager();
 sk_sp<SkTypeface> MakeCanvasTypeface(std::unique_ptr<SkStreamAsset> stream);
 sk_sp<SkTypeface> MakeCanvasTypeface(sk_sp<SkData> data);
 sk_sp<SkTypeface> MakeCanvasTypefaceFromFile(const char* path);
-// The file starts with the 'ttcf' tag of a font collection.
-bool IsCollectionFile(const char* path);
 #if defined(__APPLE__)
 // Every font CoreText lists, by name.
 sk_sp<SkFontMgr> MakeCoreTextFontManager();
@@ -1689,14 +1687,28 @@ struct skiac_font_collection {
     // Every face of a collection, as CoreText lists them.
     sk_sp<SkFontMgr> freetype = SkFontMgr_New_Custom_Empty();
     for (const auto& path : installed_files) {
-      if (sk_sp<SkTypeface> face = MakeCanvasTypefaceFromFile(path.c_str())) {
-        faces->push_back(std::move(face));
-      }
-      if (!IsCollectionFile(path.c_str())) {
+      auto stream = SkStream::MakeFromFile(path.c_str());
+      if (!stream) {
         continue;
       }
+      auto makeFace = [&](int index) {
+        // Duplicates share the mapping or file handle, each with its own
+        // position starting at byte zero, even after we read the TTC tag.
+        if (auto copy = stream->duplicate()) {
+          return freetype->makeFromStream(std::move(copy), index);
+        }
+        return freetype->makeFromFile(path.c_str(), index);
+      };
+      if (auto face = makeFace(0)) {
+        faces->push_back(std::move(face));
+      }
+      uint8_t tag[4];
+      if (stream->read(tag, 4) != 4 || memcmp(tag, "ttcf", 4)) {
+        continue;
+      }
+      // A collection can have a broken first face but a usable second one.
       for (int index = 1;; ++index) {
-        sk_sp<SkTypeface> face = freetype->makeFromFile(path.c_str(), index);
+        auto face = makeFace(index);
         if (!face) {
           break;
         }
