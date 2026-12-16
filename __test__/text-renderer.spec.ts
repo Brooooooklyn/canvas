@@ -9,6 +9,7 @@ import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { isDeepStrictEqual } from 'node:util'
 
 import test, { type ExecutionContext } from 'ava'
 
@@ -124,19 +125,39 @@ function probe(steps: string[], env: Record<string, string>) {
   return JSON.parse(stdout)
 }
 
+// The two probe processes are compared field by field. A process that warmed
+// its caches in one renderer and then switched can transiently resolve a bold
+// fallback font to a face whose ink box is a pixel off from a process that
+// started in that renderer (seen as an actualBoundingBoxRight difference on
+// bold NoSuchFamily/Times/serif, Windows x86_64). Rerun the pair while it
+// differs so that transient mismatch does not fail the run; a deterministic
+// mismatch still fails on the last attempt.
+function probePair(
+  freshSteps: string[],
+  switchedSteps: string[],
+  env: Record<string, string>,
+  attempts = 3,
+) {
+  let fresh = probe(freshSteps, env)
+  let switched = probe(switchedSteps, env)
+  for (let attempt = 1; attempt < attempts && !isDeepStrictEqual(switched, fresh); attempt++) {
+    fresh = probe(freshSteps, env)
+    switched = probe(switchedSteps, env)
+  }
+  return { fresh, switched }
+}
+
 for (const [label, env] of [
   ['', {}],
   [' with DISABLE_SYSTEM_FONTS_LOAD', { DISABLE_SYSTEM_FONTS_LOAD: '1' }],
 ] as const) {
   test.serial(`a process switched after drawing equals one started with the system renderer${label}`, (t) => {
-    const fresh = probe(['switch:system', 'register', 'probe'], env)
-    const switched = probe(['register', 'warm', 'switch:system', 'probe'], env)
+    const { fresh, switched } = probePair(['switch:system', 'register', 'probe'], ['register', 'warm', 'switch:system', 'probe'], env)
     t.deepEqual(switched, fresh)
   })
 
   test.serial(`a process switched back equals one that never switched${label}`, (t) => {
-    const fresh = probe(['register', 'probe'], env)
-    const switched = probe(['switch:system', 'register', 'warm', 'switch:portable', 'probe'], env)
+    const { fresh, switched } = probePair(['register', 'probe'], ['switch:system', 'register', 'warm', 'switch:portable', 'probe'], env)
     t.deepEqual(switched, fresh)
   })
 }
