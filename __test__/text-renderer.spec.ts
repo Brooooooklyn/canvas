@@ -4,7 +4,7 @@
 // in that mode. The tests switch this process, so they run one at a time and
 // each switches back to the default at the end.
 import { spawnSync } from 'node:child_process'
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync } from 'node:fs'
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -496,6 +496,35 @@ macTest('a setAlias of an installed family survives switching on macOS', (t) => 
     }
   }
   t.is(textWidth('20px UsBrandCourier2'), courier)
+})
+
+// A collection can have an unreadable face zero and a valid second face.
+// Replace a user font after import so the first lookup must read the new file.
+macTest('portable lookup reads the second face of a replaced font even if the first is broken', (t) => {
+  const home = mkdtempSync(join(tmpdir(), 'canvas-home-'))
+  t.teardown(() => rmSync(home, { recursive: true, force: true }))
+  const dir = join(home, 'Library', 'Fonts')
+  mkdirSync(dir, { recursive: true })
+  copyFileSync(join(__dirname, 'fonts', 'RMStatic-Regular.ttf'), join(dir, 'user.ttf'))
+
+  // TTC v1 with offsets [0, 20]. Table offsets are relative to the whole file.
+  const header = Buffer.from('7474636600010000000000020000000000000014', 'hex')
+  const bold = readFileSync(join(__dirname, 'fonts', 'RMStatic-Bold.ttf'))
+  for (let i = 0; i < bold.readUInt16BE(4); i++) {
+    const offset = 12 + 16 * i + 8
+    bold.writeUInt32BE(bold.readUInt32BE(offset) + header.length, offset)
+  }
+  writeFileSync(join(home, 'replacement.ttc'), Buffer.concat([header, bold]))
+  const weights = macProbe(
+    `const { GlobalFonts } = require('./index.js')
+const { renameSync } = require('node:fs')
+const { HOME } = process.env
+renameSync(HOME + '/replacement.ttc', HOME + '/Library/Fonts/user.ttf')
+const family = GlobalFonts.families.find(({ family }) => family === 'RMStatic')
+console.log(JSON.stringify(family?.styles.map(({ weight }) => weight) ?? []))`,
+    { HOME: home },
+  )
+  t.deepEqual(weights, [700])
 })
 
 // With DISABLE_SYSTEM_FONTS_LOAD, loadSystemFonts() takes the user font
