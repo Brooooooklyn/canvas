@@ -586,7 +586,7 @@ __metadata:
     "@types/semver": "npm:^7"
     ava: "npm:^8.0.0"
     canvas: "npm:^3.2.0"
-    canvaskit-wasm: "npm:^0.42.0"
+    canvaskit-wasm: "npm:^0.43.0"
     colorette: "npm:^2.0.20"
     conventional-changelog-cli: "npm:^5.0.0"
     core-js: "npm:^3.47.0"
@@ -2865,12 +2865,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"canvaskit-wasm@npm:^0.42.0":
-  version: 0.42.0
-  resolution: "canvaskit-wasm@npm:0.42.0"
+"canvaskit-wasm@npm:^0.43.0":
+  version: 0.43.1
+  resolution: "canvaskit-wasm@npm:0.43.1"
   dependencies:
     "@webgpu/types": "npm:0.1.21"
-  checksum: 10c0/625a5dca597cbad0f19c16a9f3a1dfdf2e65a96906858b181e1577f97fd72470ac5b2f1fa6af19b5d8df6908bf3229aebed293d9cea7d70d9e1187d8cc970467
+  checksum: 10c0/84d3468fa6a34f4cc9e9a75e9a20e88ec9f82725c9ed2900cdfa2a7df56b264eead8784533c18e5163e1fc56c19c7d34dfe4387bd48e7bdd8d1e28269ba32601
   languageName: node
   linkType: hard
 
