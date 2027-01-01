@@ -12,7 +12,7 @@
   "devDependencies": {
     "pdfjs-dist": "^6.0.0",
     "webpack": "^5.99.9",
-    "webpack-cli": "^7.0.0"
+    "webpack-cli": "^8.0.0"
   },
   "dependencies": {
     "@napi-rs/canvas": "workspace:*",
