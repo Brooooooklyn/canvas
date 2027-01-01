@@ -722,7 +722,7 @@ if (!process.env.DISABLE_SYSTEM_FONTS_LOAD) {
     {
       win32: [join(homedirPath, 'AppData', 'Local', 'Microsoft', 'Windows', 'Fonts')],
       darwin: ['/Library/Fonts', join(homedirPath, 'Library', 'Fonts')],
-      linux: [join('usr', 'local', 'share', 'fonts'), join(homedirPath, '.fonts')],
+      linux: ['/usr/local/share/fonts', join(homedirPath, '.fonts')],
     }[platform()] ?? []
   GlobalFonts.enableSystemFonts(userFontDirs)
 }

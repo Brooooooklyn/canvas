@@ -1936,3 +1936,22 @@ for (const renderer of ['portable', 'system'] as const) {
     },
   )
 }
+
+if (process.platform === 'linux') {
+  test('installed fonts are also loaded from /usr/local/share/fonts', (t) => {
+    const script = `
+      const { GlobalFonts } = require('./js-binding.js')
+      GlobalFonts.enableSystemFonts = (dirs) => console.log(JSON.stringify(dirs))
+      require('./index.js')
+    `
+    const { DISABLE_SYSTEM_FONTS_LOAD: _, ...env } = process.env
+    const { stdout, stderr } = spawnSync(process.execPath, ['-e', script], {
+      cwd: join(__dirname, '..'),
+      env,
+      encoding: 'utf8',
+      timeout: 30_000,
+    })
+    t.is(stderr, '')
+    t.true(JSON.parse(stdout).includes('/usr/local/share/fonts'))
+  })
+}
