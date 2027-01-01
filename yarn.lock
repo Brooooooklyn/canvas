@@ -599,7 +599,7 @@ __metadata:
     "@jimp/jpeg": "npm:^0.22.12"
     "@jimp/png": "npm:^0.22.12"
     "@napi-rs/cli": "npm:^3.8.3"
-    "@napi-rs/webcodecs": "npm:^1.1.1"
+    "@napi-rs/webcodecs": "npm:^2.0.0"
     "@node-rs/crc32": "npm:^1.10.6"
     "@octokit/rest": "npm:^22.0.1"
     "@oxc-node/cli": "npm:^1.0.0"
@@ -1237,82 +1237,82 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@napi-rs/webcodecs-darwin-arm64@npm:1.5.0":
-  version: 1.5.0
-  resolution: "@napi-rs/webcodecs-darwin-arm64@npm:1.5.0"
+"@napi-rs/webcodecs-darwin-arm64@npm:2.0.0":
+  version: 2.0.0
+  resolution: "@napi-rs/webcodecs-darwin-arm64@npm:2.0.0"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"@napi-rs/webcodecs-darwin-x64@npm:1.5.0":
-  version: 1.5.0
-  resolution: "@napi-rs/webcodecs-darwin-x64@npm:1.5.0"
+"@napi-rs/webcodecs-darwin-x64@npm:2.0.0":
+  version: 2.0.0
+  resolution: "@napi-rs/webcodecs-darwin-x64@npm:2.0.0"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@napi-rs/webcodecs-linux-arm-gnueabihf@npm:1.5.0":
-  version: 1.5.0
-  resolution: "@napi-rs/webcodecs-linux-arm-gnueabihf@npm:1.5.0"
+"@napi-rs/webcodecs-linux-arm-gnueabihf@npm:2.0.0":
+  version: 2.0.0
+  resolution: "@napi-rs/webcodecs-linux-arm-gnueabihf@npm:2.0.0"
   conditions: os=linux & cpu=arm
   languageName: node
   linkType: hard
 
-"@napi-rs/webcodecs-linux-arm64-gnu@npm:1.5.0":
-  version: 1.5.0
-  resolution: "@napi-rs/webcodecs-linux-arm64-gnu@npm:1.5.0"
+"@napi-rs/webcodecs-linux-arm64-gnu@npm:2.0.0":
+  version: 2.0.0
+  resolution: "@napi-rs/webcodecs-linux-arm64-gnu@npm:2.0.0"
   conditions: os=linux & cpu=arm64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@napi-rs/webcodecs-linux-arm64-musl@npm:1.5.0":
-  version: 1.5.0
-  resolution: "@napi-rs/webcodecs-linux-arm64-musl@npm:1.5.0"
+"@napi-rs/webcodecs-linux-arm64-musl@npm:2.0.0":
+  version: 2.0.0
+  resolution: "@napi-rs/webcodecs-linux-arm64-musl@npm:2.0.0"
   conditions: os=linux & cpu=arm64 & libc=musl
   languageName: node
   linkType: hard
 
-"@napi-rs/webcodecs-linux-x64-gnu@npm:1.5.0":
-  version: 1.5.0
-  resolution: "@napi-rs/webcodecs-linux-x64-gnu@npm:1.5.0"
+"@napi-rs/webcodecs-linux-x64-gnu@npm:2.0.0":
+  version: 2.0.0
+  resolution: "@napi-rs/webcodecs-linux-x64-gnu@npm:2.0.0"
   conditions: os=linux & cpu=x64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@napi-rs/webcodecs-linux-x64-musl@npm:1.5.0":
-  version: 1.5.0
-  resolution: "@napi-rs/webcodecs-linux-x64-musl@npm:1.5.0"
+"@napi-rs/webcodecs-linux-x64-musl@npm:2.0.0":
+  version: 2.0.0
+  resolution: "@napi-rs/webcodecs-linux-x64-musl@npm:2.0.0"
   conditions: os=linux & cpu=x64 & libc=musl
   languageName: node
   linkType: hard
 
-"@napi-rs/webcodecs-win32-arm64-msvc@npm:1.5.0":
-  version: 1.5.0
-  resolution: "@napi-rs/webcodecs-win32-arm64-msvc@npm:1.5.0"
+"@napi-rs/webcodecs-win32-arm64-msvc@npm:2.0.0":
+  version: 2.0.0
+  resolution: "@napi-rs/webcodecs-win32-arm64-msvc@npm:2.0.0"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
 
-"@napi-rs/webcodecs-win32-x64-msvc@npm:1.5.0":
-  version: 1.5.0
-  resolution: "@napi-rs/webcodecs-win32-x64-msvc@npm:1.5.0"
+"@napi-rs/webcodecs-win32-x64-msvc@npm:2.0.0":
+  version: 2.0.0
+  resolution: "@napi-rs/webcodecs-win32-x64-msvc@npm:2.0.0"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
 
-"@napi-rs/webcodecs@npm:^1.1.1":
-  version: 1.5.0
-  resolution: "@napi-rs/webcodecs@npm:1.5.0"
+"@napi-rs/webcodecs@npm:^2.0.0":
+  version: 2.0.0
+  resolution: "@napi-rs/webcodecs@npm:2.0.0"
   dependencies:
-    "@napi-rs/webcodecs-darwin-arm64": "npm:1.5.0"
-    "@napi-rs/webcodecs-darwin-x64": "npm:1.5.0"
-    "@napi-rs/webcodecs-linux-arm-gnueabihf": "npm:1.5.0"
-    "@napi-rs/webcodecs-linux-arm64-gnu": "npm:1.5.0"
-    "@napi-rs/webcodecs-linux-arm64-musl": "npm:1.5.0"
-    "@napi-rs/webcodecs-linux-x64-gnu": "npm:1.5.0"
-    "@napi-rs/webcodecs-linux-x64-musl": "npm:1.5.0"
-    "@napi-rs/webcodecs-win32-arm64-msvc": "npm:1.5.0"
-    "@napi-rs/webcodecs-win32-x64-msvc": "npm:1.5.0"
+    "@napi-rs/webcodecs-darwin-arm64": "npm:2.0.0"
+    "@napi-rs/webcodecs-darwin-x64": "npm:2.0.0"
+    "@napi-rs/webcodecs-linux-arm-gnueabihf": "npm:2.0.0"
+    "@napi-rs/webcodecs-linux-arm64-gnu": "npm:2.0.0"
+    "@napi-rs/webcodecs-linux-arm64-musl": "npm:2.0.0"
+    "@napi-rs/webcodecs-linux-x64-gnu": "npm:2.0.0"
+    "@napi-rs/webcodecs-linux-x64-musl": "npm:2.0.0"
+    "@napi-rs/webcodecs-win32-arm64-msvc": "npm:2.0.0"
+    "@napi-rs/webcodecs-win32-x64-msvc": "npm:2.0.0"
   peerDependencies:
     "@napi-rs/canvas": ">=0.1.0"
   dependenciesMeta:
@@ -1337,7 +1337,7 @@ __metadata:
   peerDependenciesMeta:
     "@napi-rs/canvas":
       optional: true
-  checksum: 10c0/c203bea2167777f6cb0cf62daf60d0b460cbe44733657d99bc46c1101238fd66b88dc7c8b4cb429b2141ad1475c834d8086f62dc71da2f308c1ea2349da40d2e
+  checksum: 10c0/37d8400dce908b74c573a5235e69eae0973f564427d5a1371b3a27a51d4a0070e9e9cc9eb3c2aaab1b74b19d025b9d1c63f164484521b53a34182bcc796f4caa
   languageName: node
   linkType: hard
 
