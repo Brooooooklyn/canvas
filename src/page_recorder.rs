@@ -184,6 +184,12 @@ impl PageRecorder {
     self
       .current
       .begin_recording(0.0, 0.0, self.width, self.height);
+    self.replay_levels();
+    self.changed = false;
+  }
+
+  /// Replay the context's save stack into the recording that just began.
+  fn replay_levels(&mut self) {
     let mut charges = Vec::new();
     if let Some(canvas) = self.current.get_recording_canvas() {
       let levels = self
@@ -209,7 +215,6 @@ impl PageRecorder {
     for (data_id, bytes) in charges {
       self.account_raster_resource(RasterKey::Path { data_id }, bytes);
     }
-    self.changed = false;
   }
 
   /// Push a finalized picture onto the layer stack, charging its per-layer
@@ -410,6 +415,20 @@ impl PageRecorder {
     // Reset the save stack mirror
     self.saved_levels.clear();
     self.top_level = RecorderLevel::default();
+  }
+
+  /// clearRect() over the whole canvas: everything recorded so far is gone, as
+  /// after reset(), but the context's save stack stays, for the restore() calls
+  /// that are still to come.
+  pub fn clear(&mut self) {
+    let saved_levels = std::mem::take(&mut self.saved_levels);
+    let top_level = std::mem::take(&mut self.top_level);
+    self.reset(self.width, self.height);
+    self.saved_levels = saved_levels;
+    self.top_level = top_level;
+    self.replay_levels();
+    // The surface still has the old pixels until the next playback.
+    self.changed = true;
   }
 
   /// Write pixel data as a separate layer, bypassing clip and transform.
