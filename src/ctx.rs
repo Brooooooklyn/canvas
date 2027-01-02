@@ -1322,12 +1322,12 @@ impl Context {
     if Self::sorted_span_empty(x, width) || Self::sorted_span_empty(y, height) {
       return Ok(());
     }
-    // Optimization: If clearing the entire canvas with identity transform, reset the page recorder
-    // This prevents memory growth in game loops that clear each frame
+    // Optimization: If clearing the entire canvas with identity transform, clear the page recorder
+    // This prevents memory growth in game loops that clear each frame, and the surface doesn't copy
+    // its pixels when a drawImage() of this canvas still holds them
     // Only apply optimization if:
     // - Transform is identity - otherwise the clear might not cover everything
-    // - No clip path - otherwise the clear is masked
-    // - No pending save/restore states - otherwise resetting would break the save stack
+    // - No clip path, at this save level or below - otherwise the clear is masked
     if x <= 0.0
       && y <= 0.0
       && (x + width) >= self.width as f32
@@ -1335,16 +1335,12 @@ impl Context {
       && self.page_recorder.is_some()
       && self.state.transform.get_transform().is_identity()
       && !self.state.has_clip
-      && self.states.is_empty()
     {
-      // Full canvas clear - reset layers instead of accumulating
+      // Full canvas clear - drop the layers instead of accumulating. The new
+      // recording begins with a clear, which the next flush plays back.
       if let Some(ref recorder) = self.page_recorder {
-        recorder
-          .borrow_mut()
-          .reset(self.width as f32, self.height as f32);
+        recorder.borrow_mut().clear();
       }
-      // Also clear the main surface
-      self.clear_surface_to_base();
       return Ok(());
     }
 
@@ -9239,6 +9235,31 @@ mod tests {
     // outside is transparent.
     assert_eq!(pixel_at(&mut ctx, 13.0, 13.0), [255, 0, 0, 255]);
     assert_eq!(pixel_at(&mut ctx, 24.0, 24.0), [0, 0, 0, 0]);
+  }
+
+  // A full-canvas clearRect drops the recording also below a save(), and the
+  // save stack stays: restore() lands on the transform of its level.
+  #[test]
+  fn full_clear_with_a_saved_state_drops_the_recording_and_keeps_the_stack() {
+    let mut ctx = raster_ctx(16, 16);
+    ctx.state.fill_style = Pattern::from_color("#ff0000").unwrap();
+    ctx.translate(8.0, 8.0);
+    ctx.fill_rect(0.0, 0.0, 8.0, 8.0).unwrap();
+    ctx.flush();
+    ctx.fill_rect(0.0, 0.0, 8.0, 8.0).unwrap();
+    assert!(layers(&ctx) > 0);
+
+    ctx.save();
+    ctx.set_transform(Matrix::identity());
+    ctx.clear_rect(0.0, 0.0, 16.0, 16.0).unwrap();
+    assert_eq!(pending(&ctx), 0);
+    assert_eq!(layers(&ctx), 0);
+    ctx.restore();
+
+    ctx.fill_rect(0.0, 0.0, 4.0, 4.0).unwrap();
+    assert_eq!(pixel_at(&mut ctx, 10.0, 10.0), [255, 0, 0, 255]);
+    assert_eq!(pixel_at(&mut ctx, 2.0, 2.0), [0, 0, 0, 0]);
+    assert_eq!(pixel_at(&mut ctx, 14.0, 14.0), [0, 0, 0, 0]);
   }
 
   // Context::reset zeroes every accounting counter and bumps the generation
